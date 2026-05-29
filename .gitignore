@@ -1,0 +1,14 @@
+debug/
+target/
+.vscode/
+.venv
+venv
+__pycache__
+result
+*.ipynb_checkpoints
+.devcontainer/
+.python-version
+dist/
+
+*.csv
+rust_gng.git

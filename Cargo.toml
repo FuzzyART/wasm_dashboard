@@ -1,0 +1,95 @@
+[package]
+name = "canvas_2_wasm"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = { version = "0.34.3", features = ["wgpu"] }
+
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+
+console_error_panic_hook = "0.1"
+
+web-sys = { version = "0.3", features = [
+    "HtmlCanvasElement",
+    "File",
+    "FileList",
+    "FileReader"
+] }
+
+neurogas = { path = "../rust_gng/gng" }
+
+rand = "0.9"
+
+getrandom = { version = "0.3", features = ["wasm_js"] }
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#[package]
+#name = "canvas_2_wasm"
+#version = "0.1.0"
+#edition = "2024"
+#
+#[dependencies]
+#eframe = { version = "0.34.3", features = ["wgpu"] }
+#wasm-bindgen = "0.2"
+#wasm-bindgen-futures = "0.4"
+#console_error_panic_hook = "0.1"
+#web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
+#neurogas = {path = "../rust_gng/gng"}
+#rfd = "0.17.2"
+#rand = "0.10.1"
+##rand = { version = "0.8", features = ["getrandom"] }
+#getrandom = { version = "0.4.2", features = ["js"] }
+#
+#[lib]
+#crate-type = ["cdylib", "rlib"]
+#
+#[profile.release]
+#opt-level = "s"
+
+
+
+
+
+
+
+
+
+#[package]
+#name = "canvas_2_wasm"
+#version = "0.1.0"
+#edition = "2024"
+#
+#[dependencies]
+#eframe = { version = "0.30.0", features = ["wgpu"] }
+#wasm-bindgen = "0.2"
+#wasm-bindgen-futures = "0.4"
+#console_error_panic_hook = "0.1"
+#web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
+#trunk = "0.21.14"
+#neurogas = {path = "../rust_gng/gng"}
+#
+#[lib]
+#crate-type = ["cdylib", "rlib"]
