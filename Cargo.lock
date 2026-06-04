@@ -581,20 +581,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "canvas_2_wasm"
-version = "0.1.0"
-dependencies = [
- "console_error_panic_hook",
- "eframe",
- "getrandom",
- "neurogas",
- "rand",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
 name = "cc"
 version = "1.2.53"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1370,6 +1356,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2c4ee00b289aba7a9e5306d57c2d05499b2e5dc427f84ac708bd2c090212cf3e"
 dependencies = [
  "gl_generator",
+]
+
+[[package]]
+name = "gng_dashboard"
+version = "0.1.0"
+dependencies = [
+ "console_error_panic_hook",
+ "eframe",
+ "getrandom",
+ "neurogas",
+ "rand",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]
