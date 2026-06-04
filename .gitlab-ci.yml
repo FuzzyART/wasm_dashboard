@@ -1,0 +1,30 @@
+image: rust:latest
+
+stages:
+  - build
+  - deploy
+
+variables:
+  CARGO_HOME: $CI_PROJECT_DIR/.cargo
+
+before_script:
+  - rustup target add wasm32-unknown-unknown
+  - cargo install trunk --locked
+
+build:
+  stage: build
+  script:
+    - trunk build --release --public-url /$CI_PROJECT_NAME/
+  artifacts:
+    paths:
+      - dist
+
+pages:
+  stage: deploy
+  script:
+    - mv dist public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
