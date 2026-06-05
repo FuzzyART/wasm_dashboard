@@ -18,7 +18,10 @@ web-sys = { version = "0.3", features = [
     "FileReader"
 ] }
 
-neurogas = { path = "../rust_gng/gng" }
+# for local development with the library
+#neurogas = { path = "../rust_gng/gng" }
+
+neurogas = {version="0.0.3"}
 
 rand = "0.9"
 

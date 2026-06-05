@@ -1854,6 +1854,8 @@ dependencies = [
 [[package]]
 name = "neurogas"
 version = "0.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c05417508af47ef50b57dbb8f2426a49191e863fc65a0c23f19a65b64f73da02"
 dependencies = [
  "backtrace",
  "csv",
