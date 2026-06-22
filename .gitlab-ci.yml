@@ -7,6 +7,11 @@ stages:
 variables:
   CARGO_HOME: $CI_PROJECT_DIR/.cargo
 
+cache:
+  paths:
+    - .cargo/
+    - target/
+
 before_script:
   - rustup target add wasm32-unknown-unknown
   - cargo install trunk --locked
@@ -14,13 +19,16 @@ before_script:
 build:
   stage: build
   script:
-    - $HOME/.cargo/bin/trunk build --release --public-url /$CI_PROJECT_NAME/
+    - $CARGO_HOME/bin/trunk build --release --public-url /$CI_PROJECT_NAME/
   artifacts:
     paths:
       - dist
 
+
 pages:
   stage: deploy
+  dependencies:
+    - build
   script:
     - mv dist public
   artifacts:
@@ -28,4 +36,3 @@ pages:
       - public
   only:
     - main
-
