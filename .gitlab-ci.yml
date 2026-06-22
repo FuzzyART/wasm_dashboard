@@ -19,7 +19,7 @@ before_script:
 build:
   stage: build
   script:
-    - $CARGO_HOME/bin/trunk build --release --public-url /$CI_PROJECT_NAME/
+    - $CARGO_HOME/bin/trunk build --release 
   artifacts:
     paths:
       - dist
