@@ -83,7 +83,7 @@ impl MyEguiApp {
                 beta: 0.995,
             },
             dataset_points: Vec::new(),
-            control_panel_state: ControlPanelState::Parameters,
+            control_panel_state: ControlPanelState::Datasets,
             gng_initialized: false,
         }
     }

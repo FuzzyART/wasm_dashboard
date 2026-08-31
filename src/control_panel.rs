@@ -13,7 +13,7 @@ impl MyEguiApp {
             if ui.button("📂 Datasets").clicked() {
                 self.control_panel_state = ControlPanelState::Datasets;
             }
-            if ui.button("⚙️ Parameters").clicked() {
+            if ui.button("🛠 Parameters").clicked() {
                 self.control_panel_state = ControlPanelState::Parameters;
             }
             if ui.button("🚀 Run").clicked() {
@@ -113,13 +113,13 @@ impl MyEguiApp {
 
     fn show_dataset_controls(&mut self, ui: &mut egui::Ui) {
         ui.label("Dataset Controls:");
-        if ui.button("📁 Load Dataset File").clicked() {
-            self.load_dataset_file();
-        }
-        if ui.button("🔍 Set Dataset 1").clicked() {
+        //if ui.button("📁 Load Dataset File").clicked() {
+        //    self.load_dataset_file();
+        //}
+        if ui.button("🔍 Set Circle Dataset 1").clicked() {
             self.set_dataset_1();
         }
-        if ui.button("🔍 Set Dataset 2").clicked() {
+        if ui.button("🔍 Set Blob Dataset 2").clicked() {
             self.set_dataset_2();
         }
         ui.label(format!("Loaded: {}", self.last_file_loaded));
