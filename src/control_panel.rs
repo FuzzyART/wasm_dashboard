@@ -116,10 +116,10 @@ impl MyEguiApp {
         //if ui.button("📁 Load Dataset File").clicked() {
         //    self.load_dataset_file();
         //}
-        if ui.button("🔍 Set Circle Dataset 1").clicked() {
+        if ui.button("🔍 Set Circle Dataset").clicked() {
             self.set_dataset_1();
         }
-        if ui.button("🔍 Set Blob Dataset 2").clicked() {
+        if ui.button("🔍 Set Blob Dataset").clicked() {
             self.set_dataset_2();
         }
         ui.label(format!("Loaded: {}", self.last_file_loaded));
