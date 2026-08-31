@@ -18,49 +18,40 @@ use rand::prelude::*;
 //}
 
 // Function to generate blobs (clusters of points) in multidimensional space
+use rand::Rng;
+use rand_distr::{Distribution, Normal};
+
 pub fn make_blobs(
     n_samples: usize,
     n_features: usize,
     centers: usize,
     cluster_std: f64,
-    random_state: Option<u64>,
+    _random_state: Option<u64>,
 ) -> Vec<f64> {
-    //let mut rng = if let Some(seed) = random_state {
-    //    StdRng::seed_from_u64(seed)
-    //} else {
-    //    StdRng::from_entropy()
-    //};
-    let mut rng = rand::rng() ;
+    let mut rng = rand::rng();
+    let normal = Normal::new(0.0, cluster_std).unwrap();
+
+    // Generate cluster centers
+    let centers_vec: Vec<Vec<f64>> = (0..centers)
+        .map(|_| {
+            (0..n_features)
+                .map(|_| rng.random_range(-10.0..10.0))
+                .collect()
+        })
+        .collect();
 
     let mut points = Vec::with_capacity(n_samples * n_features);
-    let n_samples_per_center = n_samples / centers;
 
-    for _center_idx in 0..centers {
-        // Generate random center coordinates
-        let mut center = Vec::with_capacity(n_features);
-        for _ in 0..n_features {
-            center.push(rng.random_range(-10.0..10.0));
-        }
+    let base = n_samples / centers;
+    let extra = n_samples % centers;
 
-        // Generate points around this center
-        for _ in 0..n_samples_per_center {
-            for &coord in &center {
-                let point_coord = coord + rng.random_range(-cluster_std..cluster_std);
-                points.push(point_coord);
+    for (i, center) in centers_vec.iter().enumerate() {
+        let count = base + usize::from(i < extra);
+
+        for _ in 0..count {
+            for &coord in center {
+                points.push(coord + normal.sample(&mut rng));
             }
-        }
-    }
-
-    // Distribute remaining points
-    let remaining = n_samples - (points.len() / n_features);
-    for _ in 0..remaining {
-        let mut center = Vec::with_capacity(n_features);
-        for _ in 0..n_features {
-            center.push(rng.random_range(-10.0..10.0));
-        }
-        for &coord in &center {
-            let point_coord = coord + rng.random_range(-cluster_std..cluster_std);
-            points.push(point_coord);
         }
     }
 
