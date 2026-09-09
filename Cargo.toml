@@ -19,7 +19,7 @@ web-sys = { version = "0.3", features = [
 ] }
 
 # for local development with the library
-#neurogas = { path = "../rust_gng/gng" }
+#neurogas = { path = "../neurogas" }
 
 neurogas = {version="0.0.3"}
 
