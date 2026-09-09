@@ -7,15 +7,44 @@ impl MyEguiApp {
         &self,
         rect: egui::Rect,
     ) -> (f32, f32, f32, f32, f32, f32, f32, f32, f32, f32) {
-        if self.nodes.is_empty() {
+        if self.nodes.is_empty() && self.dataset_points.is_empty() {
             return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0);
         }
 
         // Find bounds
-        let min_x: f32 = self.nodes.iter().map(|n| n.1[0]).fold(f64::MAX, f64::min) as f32;
-        let max_x: f32 = self.nodes.iter().map(|n| n.1[0]).fold(f64::MIN, f64::max) as f32;
-        let min_y: f32 = self.nodes.iter().map(|n| n.1[1]).fold(f64::MAX, f64::min) as f32;
-        let max_y: f32 = self.nodes.iter().map(|n| n.1[1]).fold(f64::MIN, f64::max) as f32;
+        let (min_x, max_x, min_y, max_y) = if self.nodes.is_empty() {
+            (
+                self.dataset_points
+                    .iter()
+                    .step_by(2)
+                    .copied()
+                    .fold(f64::MAX, f64::min) as f32,
+                self.dataset_points
+                    .iter()
+                    .step_by(2)
+                    .copied()
+                    .fold(f64::MIN, f64::max) as f32,
+                self.dataset_points
+                    .iter()
+                    .skip(1)
+                    .step_by(2)
+                    .copied()
+                    .fold(f64::MAX, f64::min) as f32,
+                self.dataset_points
+                    .iter()
+                    .skip(1)
+                    .step_by(2)
+                    .copied()
+                    .fold(f64::MIN, f64::max) as f32,
+            )
+        } else {
+            (
+                self.nodes.iter().map(|n| n.1[0]).fold(f64::MAX, f64::min) as f32,
+                self.nodes.iter().map(|n| n.1[0]).fold(f64::MIN, f64::max) as f32,
+                self.nodes.iter().map(|n| n.1[1]).fold(f64::MAX, f64::min) as f32,
+                self.nodes.iter().map(|n| n.1[1]).fold(f64::MIN, f64::max) as f32,
+            )
+        };
 
         // Use user-defined boundaries if available
         let boundary_min_x = self.gng_params.weight_rng_min as f32;
@@ -71,44 +100,46 @@ impl MyEguiApp {
         offset_x: f32,
         offset_y: f32,
     ) {
-        if self.nodes.is_empty() || self.edges.is_empty() {
+        if self.nodes.is_empty() && self.dataset_points.is_empty() {
             return;
         }
 
-        // Create a mapping from neuron ID to array index for quick lookup
-        let mut id_to_index = std::collections::HashMap::new();
-        for (index, (id, _)) in self.nodes.iter().enumerate() {
-            id_to_index.insert(*id, index);
-        }
+        if !self.nodes.is_empty() && !self.edges.is_empty() {
+            // Create a mapping from neuron ID to array index for quick lookup
+            let mut id_to_index = std::collections::HashMap::new();
+            for (index, (id, _)) in self.nodes.iter().enumerate() {
+                id_to_index.insert(*id, index);
+            }
 
-        // Draw edges
-        for edge in &self.edges {
-            if let (Some(start_index), Some(end_index)) =
-                (id_to_index.get(&edge.0), id_to_index.get(&edge.1))
-            {
-                let a = egui::pos2(
-                    self.nodes[*start_index].1[0] as f32,
-                    self.nodes[*start_index].1[1] as f32,
-                );
-                let b = egui::pos2(
-                    self.nodes[*end_index].1[0] as f32,
-                    self.nodes[*end_index].1[1] as f32,
-                );
+            // Draw edges
+            for edge in &self.edges {
+                if let (Some(start_index), Some(end_index)) =
+                    (id_to_index.get(&edge.0), id_to_index.get(&edge.1))
+                {
+                    let a = egui::pos2(
+                        self.nodes[*start_index].1[0] as f32,
+                        self.nodes[*start_index].1[1] as f32,
+                    );
+                    let b = egui::pos2(
+                        self.nodes[*end_index].1[0] as f32,
+                        self.nodes[*end_index].1[1] as f32,
+                    );
 
-                // Transform coordinates with proper Y flipping for egui
-                let a_scaled = egui::pos2(
-                    (a.x - display_min_x) * scale + offset_x,
-                    rect.height() - ((a.y - display_min_y) * scale + offset_y),
-                );
-                let b_scaled = egui::pos2(
-                    (b.x - display_min_x) * scale + offset_x,
-                    rect.height() - ((b.y - display_min_y) * scale + offset_y),
-                );
+                    // Transform coordinates with proper Y flipping for egui
+                    let a_scaled = egui::pos2(
+                        (a.x - display_min_x) * scale + offset_x,
+                        rect.height() - ((a.y - display_min_y) * scale + offset_y),
+                    );
+                    let b_scaled = egui::pos2(
+                        (b.x - display_min_x) * scale + offset_x,
+                        rect.height() - ((b.y - display_min_y) * scale + offset_y),
+                    );
 
-                ui.painter().line_segment(
-                    [a_scaled, b_scaled],
-                    egui::Stroke::new(1.5, egui::Color32::GREEN),
-                );
+                    ui.painter().line_segment(
+                        [a_scaled, b_scaled],
+                        egui::Stroke::new(1.5, egui::Color32::GREEN),
+                    );
+                }
             }
         }
 

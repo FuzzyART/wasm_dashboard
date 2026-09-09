@@ -39,11 +39,11 @@ impl MyEguiApp {
         ui.add_space(20.0);
 
         // Common reset button
-        if ui.button("Reset Graph").clicked() {
-            self.node_size = 6.0;
-            self.last_file_loaded = "None".to_owned();
-            self.dataset_points.clear();
-        }
+      //  if ui.button("Reset Graph").clicked() {
+      //      self.node_size = 6.0;
+      //      self.last_file_loaded = "None".to_owned();
+      //      self.dataset_points.clear();
+      //  }
     }
 
     fn show_parameters(&mut self, ui: &mut egui::Ui) {
@@ -122,6 +122,6 @@ impl MyEguiApp {
         if ui.button("🔍 Set Blob Dataset").clicked() {
             self.set_dataset_2();
         }
-        ui.label(format!("Loaded: {}", self.last_file_loaded));
+        //ui.label(format!("Loaded: {}", self.last_file_loaded));
     }
 }
