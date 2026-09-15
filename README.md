@@ -18,6 +18,11 @@ you might need to add the wasm target if you haven't already:
 rustup target add wasm32-unknown-unknown
 ```
 
+To specify a predictable output directory when building for the web, run:
+```bash
+wasm-pack build --target web --out-dir pkg --release
+```
+
 In the `Cargo.toml` file, you can uncomment the line with `neurogas = { path = "../neurogas" }` and comment out the line with `neurogas = {version="0.0.3"}` to use the local version of the crate. This is useful for development and testing.
 
 
