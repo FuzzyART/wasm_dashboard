@@ -51,44 +51,64 @@ impl MyEguiApp {
         ui.separator();
 
         ui.label("Input Width:");
-        ui.add(
-            egui::DragValue::new(&mut self.gng_params.input_width)
-                .speed(1.0)
-                .prefix(""),
-        );
+        ui.add(egui::Slider::new(&mut self.gng_params.input_width, 1..=10).show_value(false));
+        ui.label(self.gng_params.input_width.to_string());
 
         ui.label("Weight Range Min:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.weight_rng_min).speed(0.1));
+        ui.add(
+            egui::Slider::new(&mut self.gng_params.weight_rng_min, -2.0..=0.0)
+                .show_value(false),
+        );
+        ui.label(format!("{:.2}", self.gng_params.weight_rng_min));
 
         ui.label("Weight Range Max:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.weight_rng_max).speed(0.1));
+        ui.add(
+            egui::Slider::new(&mut self.gng_params.weight_rng_max, 0.0..=2.0)
+                .show_value(false),
+        );
+        ui.label(format!("{:.2}", self.gng_params.weight_rng_max));
 
         ui.label("Edge Removal Age:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.edge_removal_age).speed(1.0));
+        ui.add(egui::Slider::new(&mut self.gng_params.edge_removal_age, 1..=100).show_value(false));
+        ui.label(self.gng_params.edge_removal_age.to_string());
 
         ui.label("Neuron Creation Interval:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.neuron_creation_interval).speed(1.0));
+        ui.add(
+            egui::Slider::new(&mut self.gng_params.neuron_creation_interval, 1..=500)
+                .show_value(false),
+        );
+        ui.label(self.gng_params.neuron_creation_interval.to_string());
 
         ui.label("Max Train Epochs:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.max_epochs).speed(100.0));
+        ui.add(egui::Slider::new(&mut self.gng_params.max_epochs, 1..=1000).show_value(false));
+        ui.label(self.gng_params.max_epochs.to_string());
 
         ui.label("Max Neurons:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.max_neurons).speed(100.0));
+        ui.add(egui::Slider::new(&mut self.gng_params.max_neurons, 2..=200).show_value(false));
+        ui.label(self.gng_params.max_neurons.to_string());
 
         ui.label("Target Error:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.target_error).speed(0.001));
+        ui.add(
+            egui::Slider::new(&mut self.gng_params.target_error, 0.0..=0.5)
+                .show_value(false),
+        );
+        ui.label(format!("{:.3}", self.gng_params.target_error));
 
         ui.label("Epsilon W:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.epsilon_w).speed(0.01));
+        ui.add(egui::Slider::new(&mut self.gng_params.epsilon_w, 0.0..=1.0).show_value(false));
+        ui.label(format!("{:.3}", self.gng_params.epsilon_w));
 
         ui.label("Epsilon N:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.epsilon_n).speed(0.0001));
+        ui.add(egui::Slider::new(&mut self.gng_params.epsilon_n, 0.0..=0.1).show_value(false));
+        ui.label(format!("{:.4}", self.gng_params.epsilon_n));
 
         ui.label("Alpha:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.alpha).speed(0.01));
+        ui.add(egui::Slider::new(&mut self.gng_params.alpha, 0.0..=1.0).show_value(false));
+        ui.label(format!("{:.2}", self.gng_params.alpha));
 
         ui.label("Beta:");
-        ui.add(egui::DragValue::new(&mut self.gng_params.beta).speed(0.001));
+        ui.add(egui::Slider::new(&mut self.gng_params.beta, 0.0..=1.0).show_value(false));
+        ui.label(format!("{:.3}", self.gng_params.beta));
 
         ui.add_space(20.0);
 
