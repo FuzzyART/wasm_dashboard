@@ -133,15 +133,17 @@ impl MyEguiApp {
 
     fn show_dataset_controls(&mut self, ui: &mut egui::Ui) {
         ui.label("Dataset Controls:");
-        //if ui.button("📁 Load Dataset File").clicked() {
-        //    self.load_dataset_file();
-        //}
+        #[cfg(not(target_arch = "wasm32"))]
+        if ui.button("📁 Load Dataset File").clicked() {
+            self.load_dataset_file();
+        }
         if ui.button("🔍 Set Circle Dataset").clicked() {
             self.set_dataset_1();
         }
         if ui.button("🔍 Set Blob Dataset").clicked() {
             self.set_dataset_2();
         }
-        //ui.label(format!("Loaded: {}", self.last_file_loaded));
+        #[cfg(not(target_arch = "wasm32"))]
+        ui.label(format!("Loaded: {}", self.last_file_loaded));
     }
 }

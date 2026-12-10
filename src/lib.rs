@@ -34,6 +34,8 @@ struct GngParams {
     epsilon_n: f64,
     alpha: f64,
     beta: f64,
+    #[cfg(not(target_arch = "wasm32"))]
+    rng_seed: u64,
 }
 
 #[derive(Default, Debug, Clone, Copy, PartialEq)]
@@ -81,6 +83,8 @@ impl MyEguiApp {
                 epsilon_n: 0.006,
                 alpha: 0.5,
                 beta: 0.995,
+                #[cfg(not(target_arch = "wasm32"))]
+                rng_seed: 42,
             },
             dataset_points: Vec::new(),
             control_panel_state: ControlPanelState::Datasets,
@@ -91,6 +95,23 @@ impl MyEguiApp {
     fn run_gng(&mut self) {
         self.gng = Gng::new();
         if self.dataset_points.len() != 0 {
+            #[cfg(not(target_arch = "wasm32"))]
+            self.gng.set_parameters(
+                self.gng_params.input_width,
+                self.gng_params.weight_rng_min,
+                self.gng_params.weight_rng_max,
+                self.gng_params.edge_removal_age,
+                self.gng_params.neuron_creation_interval,
+                self.gng_params.max_epochs,
+                self.gng_params.max_neurons,
+                self.gng_params.target_error,
+                self.gng_params.epsilon_w,
+                self.gng_params.epsilon_n,
+                self.gng_params.alpha,
+                self.gng_params.beta,
+                self.gng_params.rng_seed,
+            );
+            #[cfg(target_arch = "wasm32")]
             self.gng.set_parameters(
                 self.gng_params.input_width,
                 self.gng_params.weight_rng_min,
@@ -126,6 +147,23 @@ impl MyEguiApp {
         self.gng = Gng::new();
         self.last_file_loaded = "blobs.csv".to_string();
 
+        #[cfg(not(target_arch = "wasm32"))]
+        self.gng.set_parameters(
+            self.gng_params.input_width,
+            self.gng_params.weight_rng_min,
+            self.gng_params.weight_rng_max,
+            self.gng_params.edge_removal_age,
+            self.gng_params.neuron_creation_interval,
+            self.gng_params.max_epochs,
+            self.gng_params.max_neurons,
+            self.gng_params.target_error,
+            self.gng_params.epsilon_w,
+            self.gng_params.epsilon_n,
+            self.gng_params.alpha,
+            self.gng_params.beta,
+            self.gng_params.rng_seed,
+        );
+        #[cfg(target_arch = "wasm32")]
         self.gng.set_parameters(
             self.gng_params.input_width,
             self.gng_params.weight_rng_min,
@@ -157,13 +195,25 @@ impl MyEguiApp {
         }
     }
 
-    // WASM version of file loading using egui's file dialog
+    #[cfg(not(target_arch = "wasm32"))]
     fn load_dataset_file(&mut self) {
-        // In WASM, we can't use rfd::FileDialog directly
-        // Instead, we'll use a simpler approach for demo purposes
-        // You might want to implement a proper file upload mechanism
-        self.dataset_points.clear();
-        self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
+        use rfd::FileDialog;
+        let file_handle = FileDialog::new()
+            .add_filter("CSV Files", &["csv"])
+            .add_filter("All Files", &["*"])
+            .set_title("Select Dataset File")
+            .pick_file();
+
+        match file_handle {
+            Some(path) => {
+                let path_str = path.to_string_lossy().to_string();
+                self.last_file_loaded = path_str.clone();
+                self.load_dataset_points(&path_str);
+            }
+            None => {
+                self.last_file_loaded = "No file selected".to_string();
+            }
+        }
     }
 
     // In WASM, we can't read from the filesystem directly
