@@ -1,5 +1,5 @@
 // dataset_creator.rs
-use rand::prelude::*;
+//use rand::prelude::*;
 
 //#[wasm_bindgen]
 //pub fn generate_random_number(min: i32, max: i32) -> i32 {
@@ -63,7 +63,7 @@ pub fn make_circles(
     n_samples: usize,
     noise: Option<f64>,
     factor: f64,
-    random_state: Option<u64>,
+    //random_state: Option<u64>,
 ) -> Vec<f64> {
     let mut rng = rand::rng() ;
 
