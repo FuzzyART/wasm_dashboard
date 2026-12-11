@@ -34,6 +34,7 @@ struct GngParams {
     epsilon_n: f64,
     alpha: f64,
     beta: f64,
+    seed: u64,
 }
 
 #[derive(Default, Debug, Clone, Copy, PartialEq)]
@@ -81,6 +82,7 @@ impl MyEguiApp {
                 epsilon_n: 0.006,
                 alpha: 0.5,
                 beta: 0.995,
+                seed: 123,
             },
             dataset_points: Vec::new(),
             control_panel_state: ControlPanelState::Datasets,
@@ -104,6 +106,7 @@ impl MyEguiApp {
                 self.gng_params.epsilon_n,
                 self.gng_params.alpha,
                 self.gng_params.beta,
+                self.gng_params.seed,
             );
 
             self.gng.init_dataset_vec(&self.dataset_points);
@@ -140,6 +143,7 @@ impl MyEguiApp {
             self.gng_params.epsilon_n,
             self.gng_params.alpha,
             self.gng_params.beta,
+            self.gng_params.seed,
         );
         self.gng.init_step();
     }
@@ -181,12 +185,12 @@ impl MyEguiApp {
 impl eframe::App for MyEguiApp {
    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
     egui::Panel::left("control_panel")
-        .show_inside(ui, |ui| {
+        .show(ui, |ui| {
             self.show_control_panel(ui);
         });
 
     egui::CentralPanel::default()
-        .show_inside(ui, |ui| {
+        .show(ui, |ui| {
             ui.heading("Growing Neural Gas (Prototype)");
 
             // Correct allocation for painting area

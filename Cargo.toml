@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-eframe = { version = "0.34.3", features = ["wgpu"] }
+eframe = { version = "0.38.0", features = ["wgpu"] }
 
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
@@ -21,7 +21,7 @@ web-sys = { version = "0.3", features = [
 # for local development with the library
 #neurogas = { path = "../neurogas" }
 
-neurogas = {version="0.0.3"}
+neurogas = {version="0.0.4"}
 
 rand = "0.9"
 rand_distr = "0.5"
