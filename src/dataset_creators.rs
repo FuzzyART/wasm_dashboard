@@ -19,6 +19,7 @@
 
 // Function to generate blobs (clusters of points) in multidimensional space
 use rand::Rng;
+
 use rand_distr::{Distribution, Normal};
 
 pub fn make_blobs(
