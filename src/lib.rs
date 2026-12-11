@@ -10,15 +10,15 @@ mod graph_render;
 // Graph data structures
 // =========================
 
-#[derive(Clone, Copy)]
-struct Node {
-    pos: egui::Pos2,
-}
-
-struct Edge {
-    a: usize,
-    b: usize,
-}
+//#[derive(Clone, Copy)]
+//struct Node {
+//    pos: egui::Pos2,
+//}
+//
+//struct Edge {
+//    a: usize,
+//    b: usize,
+//}
 
 #[derive(Default, Debug, Clone, Copy, PartialEq)]
 struct GngParams {
@@ -34,8 +34,7 @@ struct GngParams {
     epsilon_n: f64,
     alpha: f64,
     beta: f64,
-    #[cfg(not(target_arch = "wasm32"))]
-    rng_seed: u64,
+    seed: u64,
 }
 
 #[derive(Default, Debug, Clone, Copy, PartialEq)]
@@ -83,8 +82,7 @@ impl MyEguiApp {
                 epsilon_n: 0.006,
                 alpha: 0.5,
                 beta: 0.995,
-                #[cfg(not(target_arch = "wasm32"))]
-                rng_seed: 42,
+                seed: 123,
             },
             dataset_points: Vec::new(),
             control_panel_state: ControlPanelState::Datasets,
@@ -125,6 +123,7 @@ impl MyEguiApp {
                 self.gng_params.epsilon_n,
                 self.gng_params.alpha,
                 self.gng_params.beta,
+                self.gng_params.seed,
             );
 
             self.gng.init_dataset_vec(&self.dataset_points);
@@ -136,7 +135,8 @@ impl MyEguiApp {
     }
 
     fn set_dataset_1(&mut self) {
-        self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
+        //self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
+        self.dataset_points = make_circles(2000, Some(0.001), 0.1);
     }
 
     fn set_dataset_2(&mut self) {
@@ -177,6 +177,7 @@ impl MyEguiApp {
             self.gng_params.epsilon_n,
             self.gng_params.alpha,
             self.gng_params.beta,
+            self.gng_params.seed,
         );
         self.gng.init_step();
     }
@@ -195,50 +196,40 @@ impl MyEguiApp {
         }
     }
 
-    #[cfg(not(target_arch = "wasm32"))]
-    fn load_dataset_file(&mut self) {
-        use rfd::FileDialog;
-        let file_handle = FileDialog::new()
-            .add_filter("CSV Files", &["csv"])
-            .add_filter("All Files", &["*"])
-            .set_title("Select Dataset File")
-            .pick_file();
-
-        match file_handle {
-            Some(path) => {
-                let path_str = path.to_string_lossy().to_string();
-                self.last_file_loaded = path_str.clone();
-                self.load_dataset_points(&path_str);
-            }
-            None => {
-                self.last_file_loaded = "No file selected".to_string();
-            }
-        }
+    // WASM version of file loading using egui's file dialog
+    fn _load_dataset_file(&mut self) {
+        // In WASM, we can't use rfd::FileDialog directly
+        // Instead, we'll use a simpler approach for demo purposes
+        // You might want to implement a proper file upload mechanism
+        self.dataset_points.clear();
+        //self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
+        self.dataset_points = make_circles(2000, Some(0.001), 0.1);
     }
 
     // In WASM, we can't read from the filesystem directly
     // This is a placeholder that generates data instead
-    fn load_dataset_points(&mut self, _filename: &str) {
+    fn _load_dataset_points(&mut self, _filename: &str) {
         self.dataset_points.clear();
         // Generate some sample data for WASM
-        self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
+//        self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
+        self.dataset_points = make_circles(2000, Some(0.001), 0.1);
     }
 }
 
 impl eframe::App for MyEguiApp {
    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
     egui::Panel::left("control_panel")
-        .show_inside(ui, |ui| {
+        .show(ui, |ui| {
             self.show_control_panel(ui);
         });
 
     egui::CentralPanel::default()
-        .show_inside(ui, |ui| {
+        .show(ui, |ui| {
             ui.heading("Growing Neural Gas (Prototype)");
 
             // Correct allocation for painting area
             let available_size = ui.available_size();
-            let (rect, response) = ui.allocate_exact_size(
+            let (rect, _response) = ui.allocate_exact_size(
                 available_size,
                 egui::Sense::hover()
             );

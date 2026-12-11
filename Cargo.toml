@@ -4,10 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-eframe = { version = "0.34.3", features = ["wgpu"] }
-rfd = "0.17.2"
-rand = "0.9"
-rand_distr = "0.5"
+eframe = { version = "0.38.0", features = ["wgpu"] }
 
 # WASM-specific dependencies
 [target.'cfg(target_arch = "wasm32")'.dependencies]
@@ -20,11 +17,20 @@ web-sys = { version = "0.3", features = [
     "FileList",
     "FileReader"
 ] }
+
+# for local development with the library
+#neurogas = { path = "../neurogas" }
+
+neurogas = {version="0.0.4"}
+
+rand = "0.9"
+rand_distr = "0.5"
+
 getrandom = { version = "0.3", features = ["wasm_js"] }
 
 # Native-specific dependencies
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-neurogas = { path = "../rust_gng" }
+#neurogas = { path = "../rust_gng" }
 
 [lib]
 crate-type = ["cdylib", "rlib"]
