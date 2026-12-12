@@ -6,20 +6,6 @@ mod control_panel;
 mod dataset_creators;
 mod graph_render;
 
-// =========================
-// Graph data structures
-// =========================
-
-//#[derive(Clone, Copy)]
-//struct Node {
-//    pos: egui::Pos2,
-//}
-//
-//struct Edge {
-//    a: usize,
-//    b: usize,
-//}
-
 #[derive(Default, Debug, Clone, Copy, PartialEq)]
 struct GngParams {
     input_width: usize,
@@ -118,7 +104,6 @@ impl MyEguiApp {
     }
 
     fn set_dataset_1(&mut self) {
-        //self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
         self.dataset_points = make_circles(2000, Some(0.001), 0.1);
     }
 
@@ -177,38 +162,32 @@ impl MyEguiApp {
     fn _load_dataset_points(&mut self, _filename: &str) {
         self.dataset_points.clear();
         // Generate some sample data for WASM
-//        self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
+        //        self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
         self.dataset_points = make_circles(2000, Some(0.001), 0.1);
     }
 }
 
 impl eframe::App for MyEguiApp {
-   fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-    egui::Panel::left("control_panel")
-        .show(ui, |ui| {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        egui::Panel::left("control_panel").show(ui, |ui| {
             self.show_control_panel(ui);
         });
 
-    egui::CentralPanel::default()
-        .show(ui, |ui| {
+        egui::CentralPanel::default().show(ui, |ui| {
             ui.heading("Growing Neural Gas (Prototype)");
 
             // Correct allocation for painting area
             let available_size = ui.available_size();
-            let (rect, _response) = ui.allocate_exact_size(
-                available_size,
-                egui::Sense::hover()
-            );
+            let (rect, _response) = ui.allocate_exact_size(available_size, egui::Sense::hover());
 
             // Fill background
             ui.painter()
                 .rect_filled(rect, 0.0, egui::Color32::from_gray(20));
 
-            self.draw_canvas(ui, rect);   // ← pass rect here
+            self.draw_canvas(ui, rect); // ← pass rect here
         });
+    }
 }
-}
-
 
 // =========================
 // WASM entry point
@@ -244,264 +223,3 @@ pub async fn start() -> Result<(), JsValue> {
 
     Ok(())
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//#[cfg(target_arch = "wasm32")]
-//use wasm_bindgen::prelude::*;
-//
-//#[cfg(target_arch = "wasm32")]
-//#[wasm_bindgen(start)]
-//pub async fn start() -> Result<(), JsValue> {
-//    // Better panic messages in the browser console
-//    console_error_panic_hook::set_once();
-//
-//    let web_options = eframe::WebOptions::default();
-//
-//    eframe::WebRunner::new()
-//        .start(
-//            "the_canvas_id", // This should match your HTML canvas id
-//            web_options,
-//            Box::new(|cc| Ok(Box::new(MyEguiApp::new(cc)))),
-//        )
-//        .await?;
-//
-//    Ok(())
-//}
-
-
-//    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-//
-//        // 2. Add a Side Panel for controls
-//        egui::SidePanel::left("control_panel").show(ctx, |ui| {
-//            ui.heading("Controls");
-//            ui.separator();
-//
-//            // Button for "File Loading"
-//            if ui.button("📁 Load File").clicked() {
-//                // For now, we just update a label.
-//                // Actual file picking in WASM requires an extra library (like rfd).
-//                self.last_file_loaded = "example_data.json".to_owned();
-//            }
-//            ui.label(format!("Loaded: {}", self.last_file_loaded));
-//
-//            ui.add_space(20.0);
-//
-//            // Button for "Run Net"
-//            if ui.button("🚀 Run Net").clicked() {
-//                // Initialize GNG and set parameters directly
-//                match self.initialize_gng() {
-//                    Ok(_) => {
-//                        self.last_file_loaded = "GNG initialized successfully".to_owned();
-//                    }
-//                    Err(e) => {
-//                        self.last_file_loaded = format!("Error: {}", e);
-//                    }
-//                }
-//            }
-//
-//            ui.add_space(20.0);
-//
-//            // Button to test GNG instance access
-//            if ui.button("🔍 Test GNG Access").clicked() {
-//                if let Some(ref gng) = self.gng {
-//                    self.last_file_loaded = "GNG instance accessible".to_owned();
-//                } else {
-//                    self.last_file_loaded = "GNG not initialized".to_owned();
-//                }
-//            }
-//
-//            ui.add_space(20.0);
-//
-//            // Button for "Load Dataset" - simulated for WASM
-//            if ui.button("📂 Load Dataset").clicked() {
-//                if let Some(ref mut gng) = self.gng {
-//                    // For WASM, we can't actually load files, but we can simulate the process
-//                    self.last_file_loaded = "Dataset loading simulated".to_owned();
-//                } else {
-//                    self.last_file_loaded = "Initialize GNG first".to_owned();
-//                }
-//            }
-//
-//            // Button for "Fit Model" - simulated for WASM
-//            if ui.button("🔧 Fit Model").clicked() {
-//                if let Some(ref mut gng) = self.gng {
-//                    // For WASM, we can't actually fit the model, but we can simulate it
-//                    self.last_file_loaded = "Model fitting simulated".to_owned();
-//                } else {
-//                    self.last_file_loaded = "Initialize GNG first".to_owned();
-//                }
-//            }
-//
-//            ui.add_space(20.0);
-//
-//            // Slider for "Parameter Changing"
-//            ui.label("Node Radius:");
-//            ui.add(egui::Slider::new(&mut self.node_size, 2.0..=20.0));
-//
-//            if ui.button("Reset Graph").clicked() {
-//                self.node_size = 6.0;
-//                self.gng = None;
-//                self.last_file_loaded = "None".to_owned();
-//            }
-//        });
-//
-//        // 3. The Central Panel remains for drawing
-//        egui::CentralPanel::default().show(ctx, |ui| {
-//            ui.heading("Growing Neural Gas (WASM)");
-//
-//            let (response, painter) =
-//                ui.allocate_painter(ui.available_size(), egui::Sense::hover());
-//
-//            let rect = response.rect;
-//            painter.rect_filled(rect, 0.0, egui::Color32::from_gray(20));
-//
-//            for edge in &self.edges {
-//                let a = self.nodes[edge.a].pos + rect.min.to_vec2();
-//                let b = self.nodes[edge.b].pos + rect.min.to_vec2();
-//                painter.line_segment([a, b], egui::Stroke::new(2.0, egui::Color32::LIGHT_BLUE));
-//            }
-//
-//            for node in &self.nodes {
-//                let pos = node.pos + rect.min.to_vec2();
-//                painter.circle_filled(
-//                    pos,
-//                    self.node_size, // Now using our state variable!
-//                    egui::Color32::YELLOW,
-//                );
-//            }
-//        });
-//
-//        ctx.request_repaint();
-//    }
-//}
-
-
-
-//update
-//
-//        // 2. Add a Side Panel for controls
-//        egui::SidePanel::left("control_panel").show(ctx, |ui| {
-//            ui.heading("Controls");
-//            ui.separator();
-//
-//            // Button for "File Loading"
-//            if ui.button("📁 Load File").clicked() {
-//                // For now, we just update a label.
-//                // Actual file picking in WASM requires an extra library (like rfd).
-//                self.last_file_loaded = "example_data.json".to_owned();
-//            }
-//            ui.label(format!("Loaded: {}", self.last_file_loaded));
-//
-//            ui.add_space(20.0);
-//
-//            // Button for "Run Net"
-//            if ui.button("🚀 Run Net").clicked() {
-//                // Initialize GNG and set parameters directly
-//                match self.initialize_gng() {
-//                    Ok(_) => {
-//                        self.last_file_loaded = "GNG initialized successfully".to_owned();
-//                    }
-//                    Err(e) => {
-//                        self.last_file_loaded = format!("Error: {}", e);
-//                    }
-//                }
-//            }
-//
-//            ui.add_space(20.0);
-//
-//            // Button to test GNG instance access
-//            if ui.button("🔍 Test GNG Access").clicked() {
-//                if let Some(ref gng) = self.gng {
-//                    self.last_file_loaded = "GNG instance accessible".to_owned();
-//                } else {
-//                    self.last_file_loaded = "GNG not initialized".to_owned();
-//                }
-//            }
-//
-//            ui.add_space(20.0);
-//
-//            // Button for "Load Dataset" - simulated for WASM
-//            if ui.button("📂 Load Dataset").clicked() {
-//                if let Some(ref mut gng) = self.gng {
-//                    // For WASM, we can't actually load files, but we can simulate the process
-//                    self.last_file_loaded = "Dataset loading simulated".to_owned();
-//                } else {
-//                    self.last_file_loaded = "Initialize GNG first".to_owned();
-//                }
-//            }
-//
-//            // Button for "Fit Model" - simulated for WASM
-//            if ui.button("🔧 Fit Model").clicked() {
-//                if let Some(ref mut gng) = self.gng {
-//                    // For WASM, we can't actually fit the model, but we can simulate it
-//                    self.last_file_loaded = "Model fitting simulated".to_owned();
-//                } else {
-//                    self.last_file_loaded = "Initialize GNG first".to_owned();
-//                }
-//            }
-//
-//            ui.add_space(20.0);
-//
-//            // Slider for "Parameter Changing"
-//            ui.label("Node Radius:");
-//            ui.add(egui::Slider::new(&mut self.node_size, 2.0..=20.0));
-//
-//            if ui.button("Reset Graph").clicked() {
-//                self.node_size = 6.0;
-//                self.gng = None;
-//                self.last_file_loaded = "None".to_owned();
-//            }
-//        });
-//
-//        // 3. The Central Panel remains for drawing
-//        egui::CentralPanel::default().show(ctx, |ui| {
-//            ui.heading("Growing Neural Gas (WASM)");
-//
-//            let (response, painter) =
-//                ui.allocate_painter(ui.available_size(), egui::Sense::hover());
-//
-//            let rect = response.rect;
-//            painter.rect_filled(rect, 0.0, egui::Color32::from_gray(20));
-//
-//            for edge in &self.edges {
-//                let a = self.nodes[edge.a].pos + rect.min.to_vec2();
-//                let b = self.nodes[edge.b].pos + rect.min.to_vec2();
-//                painter.line_segment([a, b], egui::Stroke::new(2.0, egui::Color32::LIGHT_BLUE));
-//            }
-//
-//            for node in &self.nodes {
-//                let pos = node.pos + rect.min.to_vec2();
-//                painter.circle_filled(
-//                    pos,
-//                    self.node_size, // Now using our state variable!
-//                    egui::Color32::YELLOW,
-//                );
-//            }
-//        });
-//
-//        ctx.request_repaint();
-//    }
-//}

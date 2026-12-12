@@ -39,11 +39,11 @@ impl MyEguiApp {
         ui.add_space(20.0);
 
         // Common reset button
-      //  if ui.button("Reset Graph").clicked() {
-      //      self.node_size = 6.0;
-      //      self.last_file_loaded = "None".to_owned();
-      //      self.dataset_points.clear();
-      //  }
+        //  if ui.button("Reset Graph").clicked() {
+        //      self.node_size = 6.0;
+        //      self.last_file_loaded = "None".to_owned();
+        //      self.dataset_points.clear();
+        //  }
     }
 
     fn show_parameters(&mut self, ui: &mut egui::Ui) {
@@ -56,16 +56,12 @@ impl MyEguiApp {
 
         ui.label("Weight Range Min:");
         ui.add(
-            egui::Slider::new(&mut self.gng_params.weight_rng_min, -2.0..=0.0)
-                .show_value(false),
+            egui::Slider::new(&mut self.gng_params.weight_rng_min, -2.0..=0.0).show_value(false),
         );
         ui.label(format!("{:.2}", self.gng_params.weight_rng_min));
 
         ui.label("Weight Range Max:");
-        ui.add(
-            egui::Slider::new(&mut self.gng_params.weight_rng_max, 0.0..=2.0)
-                .show_value(false),
-        );
+        ui.add(egui::Slider::new(&mut self.gng_params.weight_rng_max, 0.0..=2.0).show_value(false));
         ui.label(format!("{:.2}", self.gng_params.weight_rng_max));
 
         ui.label("Edge Removal Age:");
@@ -88,10 +84,7 @@ impl MyEguiApp {
         ui.label(self.gng_params.max_neurons.to_string());
 
         ui.label("Target Error:");
-        ui.add(
-            egui::Slider::new(&mut self.gng_params.target_error, 0.0..=0.5)
-                .show_value(false),
-        );
+        ui.add(egui::Slider::new(&mut self.gng_params.target_error, 0.0..=0.5).show_value(false));
         ui.label(format!("{:.3}", self.gng_params.target_error));
 
         ui.label("Epsilon W:");
