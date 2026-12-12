@@ -79,23 +79,6 @@ impl MyEguiApp {
     fn run_gng(&mut self) {
         self.gng = Gng::new();
         if self.dataset_points.len() != 0 {
-            #[cfg(not(target_arch = "wasm32"))]
-            self.gng.set_parameters(
-                self.gng_params.input_width,
-                self.gng_params.weight_rng_min,
-                self.gng_params.weight_rng_max,
-                self.gng_params.edge_removal_age,
-                self.gng_params.neuron_creation_interval,
-                self.gng_params.max_epochs,
-                self.gng_params.max_neurons,
-                self.gng_params.target_error,
-                self.gng_params.epsilon_w,
-                self.gng_params.epsilon_n,
-                self.gng_params.alpha,
-                self.gng_params.beta,
-                self.gng_params.rng_seed,
-            );
-            #[cfg(target_arch = "wasm32")]
             self.gng.set_parameters(
                 self.gng_params.input_width,
                 self.gng_params.weight_rng_min,
@@ -132,23 +115,6 @@ impl MyEguiApp {
         self.gng = Gng::new();
         self.last_file_loaded = "blobs.csv".to_string();
 
-        #[cfg(not(target_arch = "wasm32"))]
-        self.gng.set_parameters(
-            self.gng_params.input_width,
-            self.gng_params.weight_rng_min,
-            self.gng_params.weight_rng_max,
-            self.gng_params.edge_removal_age,
-            self.gng_params.neuron_creation_interval,
-            self.gng_params.max_epochs,
-            self.gng_params.max_neurons,
-            self.gng_params.target_error,
-            self.gng_params.epsilon_w,
-            self.gng_params.epsilon_n,
-            self.gng_params.alpha,
-            self.gng_params.beta,
-            self.gng_params.rng_seed,
-        );
-        #[cfg(target_arch = "wasm32")]
         self.gng.set_parameters(
             self.gng_params.input_width,
             self.gng_params.weight_rng_min,
@@ -180,7 +146,28 @@ impl MyEguiApp {
             self.nodes = self.gng.get_neurons();
         }
     }
+    //--------------------------------------------------------------------------------------------------
+    #[cfg(not(target_arch = "wasm32"))]
+    fn _load_dataset_file(&mut self) {
+        let file_handle = FileDialog::new()
+            .add_filter("CSV Files", &["csv"])
+            .add_filter("All Files", &["*"])
+            .set_title("Select Dataset File")
+            .pick_file();
 
+        match file_handle {
+            Some(path) => {
+                let path_str = path.to_string_lossy().to_string();
+                self.last_file_loaded = path_str.clone();
+                self._load_dataset_points(&path_str);
+            }
+            None => {
+                self.last_file_loaded = "No file selected".to_string();
+            }
+        }
+    }
+
+    #[cfg(target_arch = "wasm32")]
     // WASM version of file loading using egui's file dialog
     fn _load_dataset_file(&mut self) {
         // In WASM, we can't use rfd::FileDialog directly
@@ -191,6 +178,30 @@ impl MyEguiApp {
         self.dataset_points = make_circles(2000, Some(0.001), 0.1);
     }
 
+    //--------------------------------------------------------------------------------------------------
+    #[cfg(not(target_arch = "wasm32"))]
+    fn _load_dataset_points(&mut self, filename: &str) {
+        self.dataset_points.clear();
+
+        if let Ok(contents) = std::fs::read_to_string(filename) {
+            for line in contents.lines() {
+                let line = line.trim();
+                if line.is_empty() {
+                    continue;
+                }
+
+                let parts: Vec<&str> = line.split(',').collect();
+                if parts.len() >= 2 {
+                    if let (Ok(x), Ok(y)) = (parts[0].parse::<f64>(), parts[1].parse::<f64>()) {
+                        self.dataset_points.push(x);
+                        self.dataset_points.push(y);
+                    }
+                }
+            }
+        }
+    }
+
+    #[cfg(target_arch = "wasm32")]
     // In WASM, we can't read from the filesystem directly
     // This is a placeholder that generates data instead
     fn _load_dataset_points(&mut self, _filename: &str) {
@@ -199,6 +210,7 @@ impl MyEguiApp {
         //        self.dataset_points = make_circles(2000, Some(0.001), 0.1, Some(42));
         self.dataset_points = make_circles(2000, Some(0.001), 0.1);
     }
+    //--------------------------------------------------------------------------------------------------
 }
 
 impl eframe::App for MyEguiApp {
