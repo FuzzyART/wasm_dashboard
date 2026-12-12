@@ -1,5 +1,5 @@
 // graph_renderer.rs
-use crate::MyEguiApp;
+use crate::common_api::MyEguiApp;
 use eframe::egui; // This assumes your main app is in the same crate
 
 impl MyEguiApp {

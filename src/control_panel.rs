@@ -1,6 +1,6 @@
 // control_panel.rs
-use crate::ControlPanelState;
-use crate::MyEguiApp;
+use crate::common_api::ControlPanelState;
+use crate::common_api::MyEguiApp;
 use eframe::egui;
 
 impl MyEguiApp {
