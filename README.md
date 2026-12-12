@@ -3,7 +3,7 @@
 
 This is a visualization of the [`neurogas`](https://crates.io/crates/neurogas) crate. It shows how gas particles move through a two-dimensional space and how they interact with each other.
 
-The visualization is built with `eframe` and `wgpu`. The code is written in Rust and compiled to WebAssembly. This is a web application that runs in the browser.
+The visualization is built with `eframe` and `wgpu`. The code is written in Rust and compiled to WebAssembly. This is a web application that runs in the browser or natively on Linux.
 
 ## Building
 
@@ -22,6 +22,12 @@ To specify a predictable output directory when building for the web, run:
 ```bash
 wasm-pack build --target web --out-dir pkg --release
 ```
+
+for the native version, run:
+```bash
+cargo run --release
+```
+
 
 In the `Cargo.toml` file, you can uncomment the line with `neurogas = { path = "../neurogas" }` and comment out the line with `neurogas = {version="0.0.3"}` to use the local version of the crate. This is useful for development and testing.
 
