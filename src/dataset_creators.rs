@@ -5,7 +5,7 @@
 //pub fn generate_random_number(min: i32, max: i32) -> i32 {
 //    // thread_rng() will automatically use the browser's secure crypto API underneath
 //    let mut rng = rand::thread_rng();
-//    
+//
 //    // Generate a number within the provided range (inclusive of min, exclusive of max)
 //    rng.gen_range(min..max)
 //}
@@ -19,6 +19,7 @@
 
 // Function to generate blobs (clusters of points) in multidimensional space
 use rand::Rng;
+
 use rand_distr::{Distribution, Normal};
 
 pub fn make_blobs(
@@ -65,7 +66,7 @@ pub fn make_circles(
     factor: f64,
     //random_state: Option<u64>,
 ) -> Vec<f64> {
-    let mut rng = rand::rng() ;
+    let mut rng = rand::rng();
 
     let mut points = Vec::with_capacity(n_samples * 2); // Only 2D for circles
     let n_samples_inner = n_samples / 2;
